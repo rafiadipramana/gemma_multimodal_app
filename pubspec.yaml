@@ -1,0 +1,67 @@
+name: gemma_multimodal_app
+description: "Basic Flutter app that utilizes the Google Gemma 3 with multimodal features"
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Provider as state management
+  provider: ^6.1.5+1
+
+  # Path provider for external storage
+  path_provider: ^2.1.5
+  image_picker: ^1.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/fonts/
+
+  fonts:
+    - family: Product Sans
+      fonts:
+        - asset: assets/fonts/ProductSans-Thin.ttf
+          weight: 100
+        - asset: assets/fonts/ProductSans-Light.ttf
+          weight: 300
+        - asset: assets/fonts/ProductSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/ProductSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ProductSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/ProductSans-Black.ttf
+          weight: 900
+        - asset: assets/fonts/ProductSans-ThinItalic.ttf
+          weight: 100
+          style: italic
+        - asset: assets/fonts/ProductSans-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: assets/fonts/ProductSans-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/ProductSans-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/ProductSans-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: assets/fonts/ProductSans-BlackItalic.ttf
+          weight: 900
+          style: italic

@@ -90,7 +90,10 @@ class ChatProvider extends ChangeNotifier {
   // * Sends the prompt and handles the streamed response.
   Future<void> sendPrompt(String text) async {
     // TODO 17 (Robustness): Add validation on provider side
-
+    if (_selectedModel?.status != LlmStatus.loaded) {
+      addMessage(ChatMessage(text: "Please load a model first.", isUser: false));
+      return;
+    }
     if (text.trim().isEmpty) return;
 
     // 1. Convert selected image to bytes (if any)
@@ -111,9 +114,52 @@ class ChatProvider extends ChangeNotifier {
 
     // TODO 15: Prepare Placeholder for AI Response
     // 1. Set _isGenerating to true
+    _isGenerating = true;
 
     // 2. Add an empty ChatMessage for the AI (to be filled later)
+    _chatMessages.add(ChatMessage(text: "", isUser: false));
+    notifyListeners();
 
     // TODO 16: Call LLM Bridge & Stream Response
+    try {
+      // 1. Call _llmBridge.promptText
+      await _llmBridge.promptText(text, imageBytes: imageBytes);
+
+      // 2. Listen to the stream and update the last message
+      StreamSubscription? subscription;
+      subscription = _llmBridge.responseStream.listen(
+        (chunk) {
+          final lastIndex = _chatMessages.length - 1;
+          final currentText = _chatMessages[lastIndex].text;
+
+          // Append new chunk to the existing text
+          _chatMessages[lastIndex] = ChatMessage(
+            text: currentText + chunk,
+            isUser: false,
+          );
+          notifyListeners();
+        },
+        onDone: () {
+          _isGenerating = false;
+          subscription?.cancel();
+          notifyListeners();
+        },
+        onError: (error) {
+          _isGenerating = false;
+          _chatMessages.add(
+            ChatMessage(
+              text: "Error: $error",
+              isUser: false,
+            ),
+          );
+          subscription?.cancel();
+          notifyListeners();
+        },
+      );
+    } catch (e) {
+      _isGenerating = false;
+      _chatMessages.removeLast(); // Remove the empty placeholder if fail
+      addMessage(ChatMessage(text: "Failed to send: $e", isUser: false));
+    }
   }
 }

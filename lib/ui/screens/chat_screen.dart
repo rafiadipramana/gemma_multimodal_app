@@ -70,6 +70,7 @@ class _ChatScreenState extends State<ChatScreen> {
           children: <Widget>[
             /// ? Model Selector
             /// TODO 14: Display Model Selector
+            const ModelList(),
 
             /// ? Chat List
             Expanded(

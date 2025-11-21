@@ -45,6 +45,6 @@ flutter {
 
 // TODO 1: Add necessary dependencies to load LLM model and vision (image) multimodality support
 dependencies {
-    // implementation("com.google.mediapipe:tasks-genai:0.10.29")
-    // implementation("com.google.mediapipe:tasks-vision:0.20230731")
+    implementation("com.google.mediapipe:tasks-genai:0.10.29")
+    implementation("com.google.mediapipe:tasks-vision:0.20230731")
 }

@@ -40,8 +40,16 @@ class _ChatInputAreaState extends State<ChatInputArea> {
 
     /// TODO 18 (Robustness): Add validation on UI side
     // 1. Validation: Don't send if empty AND no image selected
+    if (message.isEmpty && chatProvider.selectedImage == null) return;
 
     // 2. Validation: Don't send if model not loaded or currently generating
+    final isModelLoaded = chatProvider.selectedModel?.status == LlmStatus.loaded;
+    if (!isModelLoaded || chatProvider.isGenerating) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please select and load a model first.')),
+      );
+      return;
+    }
 
     // 3. Send Prompt to Provider
     chatProvider.sendPrompt(message);
@@ -88,8 +96,8 @@ class _ChatInputAreaState extends State<ChatInputArea> {
     final chatProvider = Provider.of<ChatProvider>(context);
 
     /// TODO 19 (Robustness): Determine UI State
-    final isModelLoaded = true;
-    final isReady = true;
+    final isModelLoaded = chatProvider.selectedModel?.status == LlmStatus.loaded;
+    final isReady = isModelLoaded && !chatProvider.isGenerating;
 
     return Padding(
       padding: const EdgeInsets.all(AppSizes.p16),
